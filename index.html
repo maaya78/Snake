@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnakeRush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="langToggle" class="lang-toggle">中文</button>
+
+  <div class="app">
+    <section class="panel main-panel">
+      <header class="panel-header">
+        <div class="mode-title">
+          <span class="mode-label" data-i18n="mode">ARCADE MODE</span>
+          <h1>SnakeRush<span class="cn-title" data-i18n="titleCn"></span></h1>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label" data-i18n="score">SCORE</span>
+            <span class="stat-value" id="score">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label" data-i18n="best">BEST</span>
+            <span class="stat-value" id="best">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label" data-i18n="combo">COMBO</span>
+            <span class="stat-value" id="combo">x1</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="board-wrap">
+        <canvas id="board" width="400" height="400"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <h2 id="overlayTitle" data-i18n="rushOver">Rush Over</h2>
+          <div class="overlay-dots" id="overlayDots"></div>
+          <button id="tryAgainBtn" class="btn btn-accent" data-i18n="tryAgain">Try Again</button>
+        </div>
+      </div>
+
+      <footer class="panel-footer">
+        <button id="pauseBtn" class="btn" data-i18n="pause">Pause</button>
+        <button id="restartBtn" class="btn" data-i18n="restart">Restart</button>
+        <span class="hint" data-i18n="hint">ARROW KEYS / WASD / SWIPE</span>
+      </footer>
+    </section>
+
+    <aside class="panel side-panel">
+      <div class="info-block">
+        <span class="info-label" data-i18n="stage">STAGE</span>
+        <span class="info-value" id="stageName">Neon Grid</span>
+      </div>
+      <div class="info-block">
+        <span class="info-label" data-i18n="speed">SPEED</span>
+        <div class="speed-row">
+          <button id="speedDown" class="speed-btn">−</button>
+          <span class="info-value" id="speedValue">1.0x</span>
+          <button id="speedUp" class="speed-btn">+</button>
+        </div>
+      </div>
+      <div class="info-block">
+        <span class="info-label" data-i18n="powerup">POWER UP</span>
+        <span class="info-value" id="powerupValue" data-i18n="none">None</span>
+      </div>
+      <div class="powerup-grid" id="powerupGrid"></div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
